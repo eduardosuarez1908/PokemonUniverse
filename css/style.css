@@ -1,0 +1,791 @@
+
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #101820;
+    color: #f5f5f5;
+}
+
+/* Cabecera */
+header {
+    background-color: #0b1118;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 3px solid #e33535;
+}
+
+header h1 {
+    color: #ffcb05;
+    font-size: 28px;
+}
+
+/* Menú de navegación */
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffcb05;
+}
+
+/* Sección principal - Hero */
+#inicio {
+    min-height: 85vh;
+
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.6),
+        rgba(0, 0, 0, 0.7)
+    ), url("../img/fondo.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 40px 20px;
+}
+
+#inicio h2 {
+    font-size: 60px;
+    color: #ffcb05;
+    margin-bottom: 20px;
+}
+
+#inicio p {
+    font-size: 24px;
+    margin-bottom: 35px;
+}
+
+/* Botón de aventura */
+#inicio a {
+    display: inline-block;
+    background-color: #e33535;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 16px 32px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+#inicio a:hover {
+    background-color: #b92222;
+    transform: scale(1.05);
+}
+
+
+/* Sección Pokémon iniciales */
+
+#pokemon {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+#pokemon h2 {
+    font-size: 40px;
+    color: #ffcb05;
+    margin-bottom: 15px;
+}
+
+#pokemon > p {
+    color: #cccccc;
+    font-size: 18px;
+}
+
+/* Contenedor de tarjetas */
+
+.contenedor-pokemon {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Tarjetas individuales */
+
+.tarjeta-pokemon {
+    background-color: #1c2935;
+    width: 300px;
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid #344554;
+    transition: 0.3s;
+}
+
+.tarjeta-pokemon:hover {
+    transform: translateY(-10px);
+    border-color: #ffcb05;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.tarjeta-pokemon img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+}
+
+.tarjeta-pokemon small {
+    color: #a0a0a0;
+}
+
+.tarjeta-pokemon h3 {
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+.tarjeta-pokemon p {
+    color: #cccccc;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* Tipos de Pokémon */
+
+.tipo {
+    display: inline-block;
+    padding: 6px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+.planta {
+    background-color: #438b43;
+}
+
+.fuego {
+    background-color: #c65124;
+}
+
+.agua {
+    background-color: #326abb;
+}
+
+
+/* Sección de regiones */
+
+#regiones {
+    background-color: #0b1118;
+    padding: 80px 8%;
+    text-align: center;
+    border-top: 3px solid #344554;
+}
+
+#regiones h2 {
+    font-size: 40px;
+    color: #ffcb05;
+    margin-bottom: 15px;
+}
+
+#regiones > p {
+    color: #cccccc;
+    font-size: 18px;
+}
+
+/* Contenedor de regiones */
+
+.contenedor-regiones {
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+/* Bloques individuales */
+
+.region {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 40px 0;
+    border-bottom: 1px solid #344554;
+    text-align: left;
+}
+
+.region:last-child {
+    border-bottom: none;
+}
+
+/* Imágenes de las regiones */
+
+.region img {
+    width: 45%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid #344554;
+    transition: 0.3s;
+}
+
+.region img:hover {
+    transform: scale(1.03);
+    border-color: #ffcb05;
+}
+
+/* Información de cada región */
+
+.region-info {
+    flex: 1;
+}
+
+.region-info small {
+    color: #a0a0a0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.region-info h3 {
+    color: #ffcb05;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.region-info p {
+    color: #cccccc;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Invertir la posición de los elementos */
+
+.region.inversa {
+    flex-direction: row-reverse;
+}
+
+
+/* Sección de preguntas frecuentes */
+
+#preguntas {
+    padding: 80px 8%;
+    text-align: center;
+    background-color: #101820;
+    border-top: 3px solid #344554;
+}
+
+#preguntas h2 {
+    font-size: 40px;
+    color: #ffcb05;
+    margin-bottom: 15px;
+}
+
+#preguntas > p {
+    color: #cccccc;
+    font-size: 18px;
+}
+
+/* Contenedor de preguntas */
+
+.contenedor-preguntas {
+    max-width: 900px;
+    margin: 40px auto 0;
+    text-align: left;
+}
+
+/* Preguntas individuales */
+
+.contenedor-preguntas details {
+    background-color: #1c2935;
+    border: 2px solid #344554;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.contenedor-preguntas summary {
+    padding: 22px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contenedor-preguntas summary::-webkit-details-marker {
+    display: none;
+}
+
+.contenedor-preguntas summary:hover {
+    color: #ffcb05;
+}
+
+/* Símbolo de apertura */
+
+.contenedor-preguntas summary::after {
+    content: "+";
+    font-size: 28px;
+    color: #ffcb05;
+}
+
+/* Pregunta desplegada */
+
+.contenedor-preguntas details[open] {
+    border-color: #ffcb05;
+}
+
+.contenedor-preguntas details[open] summary {
+    color: #ffcb05;
+}
+
+.contenedor-preguntas details[open] summary::after {
+    content: "-";
+}
+
+/* Respuestas */
+
+.contenedor-preguntas details p {
+    padding: 20px 22px;
+    color: #cccccc;
+    font-size: 17px;
+    line-height: 1.8;
+    border-top: 1px solid #344554;
+}
+
+/* Sección perfil */
+
+#perfil {
+    background-color: #0b1118;
+    padding: 80px 8%;
+    text-align: center;
+    border-top: 3px solid #344554;
+}
+
+#perfil h2 {
+    font-size: 40px;
+    color: #ffcb05;
+    margin-bottom: 15px;
+}
+
+#perfil > p {
+    color: #cccccc;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+/* Contenedor principal del perfil */
+
+.perfil-contenedor {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Tarjeta del entrenador */
+
+.tarjeta-entrenador {
+    background-color: #1c2935;
+    border: 2px solid #344554;
+    border-radius: 18px;
+    padding: 30px;
+    width: 340px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.tarjeta-entrenador:hover {
+    transform: translateY(-8px);
+    border-color: #ffcb05;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.tarjeta-entrenador img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.tarjeta-entrenador small {
+    color: #a0a0a0;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.tarjeta-entrenador h3 {
+    font-size: 32px;
+    color: #ffcb05;
+    margin-bottom: 10px;
+}
+
+.subtitulo-entrenador {
+    color: #cccccc;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.datos-entrenador {
+    text-align: left;
+    background-color: #101820;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.datos-entrenador p {
+    color: #f5f5f5;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.datos-entrenador p:last-child {
+    margin-bottom: 0;
+}
+
+.datos-entrenador strong {
+    color: #ffcb05;
+}
+
+/* Sección del equipo */
+
+.equipo-seccion {
+    flex: 1;
+    min-width: 320px;
+    text-align: left;
+}
+
+.equipo-seccion h3 {
+    font-size: 30px;
+    color: #ffcb05;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.equipo-pokemon {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Mini tarjetas del equipo */
+
+.mini-tarjeta {
+    background-color: #1c2935;
+    border: 2px solid #344554;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.mini-tarjeta:hover {
+    transform: translateY(-6px);
+    border-color: #ffcb05;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.mini-tarjeta img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.mini-tarjeta p {
+    color: #f5f5f5;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+
+/* Pie de página */
+
+footer {
+    background-color: #0b1118;
+    border-top: 3px solid #e33535;
+    padding: 50px 8% 30px;
+    text-align: center;
+}
+
+footer h2 {
+    color: #ffcb05;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.footer-descripcion {
+    color: #cccccc;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+/* Navegación del footer */
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* Créditos */
+
+.footer-creditos {
+    border-top: 1px solid #344554;
+    padding-top: 25px;
+}
+
+.footer-creditos p {
+    color: #cccccc;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.footer-creditos strong {
+    color: #ffcb05;
+}
+
+.footer-creditos .copyright {
+    color: #a0a0a0;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.footer-creditos small {
+    color: #a0a0a0;
+}
+
+/* Botón para volver al inicio */
+
+.volver-inicio {
+    display: inline-block;
+    color: #ffcb05;
+    border: 1px solid #ffcb05;
+    border-radius: 8px;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.volver-inicio:hover {
+    background-color: #ffcb05;
+    color: #101820;
+}
+
+
+/* ========================================
+   DISEÑO RESPONSIVE
+   ======================================== */
+
+/* Tablets */
+
+@media screen and (max-width: 1024px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    #inicio h2 {
+        font-size: 48px;
+    }
+
+    .region {
+        gap: 25px;
+    }
+
+    .region img {
+        height: 250px;
+    }
+
+    .perfil-contenedor {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .equipo-seccion {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
+
+/* Celulares */
+
+@media screen and (max-width: 768px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    #inicio {
+        min-height: 75vh;
+    }
+
+    #inicio h2 {
+        font-size: 36px;
+    }
+
+    #inicio p {
+        font-size: 18px;
+    }
+
+    #inicio a {
+        font-size: 16px;
+        padding: 14px 25px;
+    }
+
+    #pokemon,
+    #regiones,
+    #preguntas,
+    #perfil {
+        padding: 50px 5%;
+    }
+
+    #pokemon h2,
+    #regiones h2,
+    #preguntas h2,
+    #perfil h2 {
+        font-size: 30px;
+    }
+
+    /* Tarjetas Pokémon */
+
+    .tarjeta-pokemon {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    /* Regiones */
+
+    .region,
+    .region.inversa {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .region img {
+        width: 100%;
+        height: auto;
+    }
+
+    .region-info h3 {
+        font-size: 28px;
+    }
+
+    .region-info p {
+        font-size: 16px;
+    }
+
+    /* Preguntas frecuentes */
+
+    .contenedor-preguntas summary {
+        font-size: 17px;
+        padding: 18px;
+    }
+
+    .contenedor-preguntas details p {
+        font-size: 15px;
+    }
+
+    /* Perfil del entrenador */
+
+    .tarjeta-entrenador {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .equipo-pokemon {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .mini-tarjeta {
+        padding: 15px;
+    }
+
+    .mini-tarjeta img {
+        height: 110px;
+    }
+
+    .mini-tarjeta p {
+        font-size: 16px;
+    }
+
+    /* Pie de página */
+
+    footer {
+        padding: 40px 5%;
+    }
+
+    .footer-nav {
+        gap: 15px;
+    }
+
+}
+
+/* Celulares pequeños */
+
+@media screen and (max-width: 380px) {
+
+    #inicio h2 {
+        font-size: 28px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .equipo-pokemon {
+        gap: 10px;
+    }
+
+    .mini-tarjeta img {
+        height: 85px;
+    }
+
+    .tarjeta-entrenador {
+        padding: 20px;
+    }
+
+}
